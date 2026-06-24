@@ -1,41 +1,33 @@
 # macOS Control MCP Server
 
-## Запуск
+## Режим запуска
 
-Через Docker (образ на Docker Hub):
+Через Docker Hub:
 ```json
-{
-  "mcpServers": {
-    "macos-control": {
-      "command": "docker",
-      "args": [
-        "run",
-        "-i",
-        "--rm",
-        "iluckyguy/macos-control:latest"
-      ]
-    }
-  }
+"macos-control": {
+  "command": "docker",
+  "args": ["run", "-i", "--rm", "iluckyguy/macos-control:latest"]
 }
 ```
 
-## Сборка и публикация образа
+## CI/CD — Docker Hub + GitHub Actions
+
+Автоматическая сборка и публикация при пуше в `main` или теге `v*`.
+
+**Secrets в GitHub** (уже добавлены):
+- `DOCKER_USERNAME` = `iluckyguy`
+- `DOCKER_PASSWORD` = Docker PAT
+
+## Обновление локально
 
 ```bash
-docker build -t ${DOCKER_USERNAME}/macos-control:latest .
-docker push ${DOCKER_USERNAME}/macos-control:latest
+docker pull iluckyguy/macos-control:latest
 ```
 
-## GitHub Actions
+## Безопасность
 
-Репозиторий: `https://github.com/${GITHUB_USERNAME}/macos-control`
+Все чувствительные данные — только через GitHub Secrets. Никаких PAT/токенов в коде, коммитах, слоях Docker-образа. Игноры (.gitignore, .dockerignore) блокируют `*_pat_*`, `*token*`, `.env.*`.
 
-В Secrets добавить:
-- `DOCKER_USERNAME` — логин на Docker Hub
-- `DOCKER_PASSWORD` — Docker PAT (токен доступа)
+## Reusable pattern
 
-## Обновление
-
-```bash
-docker pull ${DOCKER_USERNAME}/macos-control:latest
-```
+Шаблон для Docker CI/CD в любом проекте — см. `/Users/iHome/Developer/.claude/skills/docker-cicd/SKILL.md`

@@ -1,5 +1,12 @@
 node_modules
-npm-debug.log
 .env
+.env.*
+*.pat
+*_pat_*
+*token*
+*secret*
+*credential*
+npm-debug.log
 .DS_Store
+.git
 *.log
