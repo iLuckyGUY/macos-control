@@ -1,0 +1,15 @@
+{
+  "name": "macos-control",
+  "version": "2.0.0",
+  "description": "MCP Server for full macOS control",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "author": "LuckyGUY",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4"
+  }
+}
